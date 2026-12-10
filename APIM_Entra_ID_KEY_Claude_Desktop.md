@@ -269,7 +269,7 @@ Claude Desktop は、ゲートウェイ ベース URL の末尾に `/v1/messages
 | ヘルパースクリプトの TTL | 画面例は `3600` 秒。トークンの残存有効期間に応じて調整 |
 | 認証情報ヘルパーのタイムアウト | `60` 秒 |
 | サイレントリフレッシュのヘルパーを再実行 | オン |
-| モデル検出 | オフ |
+| モデル検出 | オフ（手動登録の場合） |
 
 **ヘルパースクリプト** には、手順 2.1 で保存したファイルの絶対パスを入力します。`%USERPROFILE%` などの環境変数は使わず、次のコマンドで表示される実際のパス（例: `C:\Users\<ユーザー名>\.claude\claude-apim-helper.ps1`）を指定します。
 
@@ -290,7 +290,9 @@ TTL は、ヘルパーが返すトークンの残存有効期間に応じて調�
 
 **サイレントリフレッシュのヘルパーを再実行** は、セッション中に認証情報が失効または拒否されたときに、ヘルパーを再実行して利用者の操作なしで回復する設定です。本資料のヘルパーは入力を求めずに終了するため、オンにします。Azure CLI のサインイン自体が切れている場合はヘルパーが失敗し、Claude Desktop にエラーが表示されます。[手順 1.1](#11-対象テナントにサインインする) の `az login` でサインインし直してから、操作をやり直してください。
 
-**モデル検出** はオフにします。オンの場合、Claude Desktop はゲートウェイの `GET /v1/models` からモデルの一覧を取得しようとします。[APIM_Entra_ID_KEY.md の手順 2.1](APIM_Entra_ID_KEY.md#21-anthropic-互換-api-をインポートする) で転送を確認する操作（`POST /anthropic/v1/messages` など）にはモデル一覧の操作が含まれないため、モデルは手順 3.4 のモデルリストに手動で登録します。
+この手順では **モデル検出** をオフにします。[APIM_Entra_ID_KEY.md の手順 2.1](APIM_Entra_ID_KEY.md#21-anthropic-互換-api-をインポートする) の構成にはモデル一覧を返す操作がないため、利用するモデルを手順 3.4 で手動登録します。
+
+APIM で一覧を管理する場合は、手順 3.4 の代わりに [モデルピッカーの自動構成](Claude_Desktop_Model_Picker.md) を参照してください。この場合は［モデル検出］をオンにし、［モデルリスト］は空のままにします。
 
 参考資料：[認証ヘルパーのタイムアウトとキャッシュ](https://claude.com/docs/third-party/claude-desktop/credential-helper)、[構成リファレンス（接続）](https://claude.com/docs/third-party/claude-desktop/configuration#inferencecredentialhelperttlsec)、[アクセス トークンの有効期間](https://learn.microsoft.com/entra/identity-platform/access-tokens#token-lifetime)
 
